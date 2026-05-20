@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cyclamen - Perpisahan & Awal Baru</title>
+  <meta name="description" content="Sebuah mikro-interaksi elegan menceritakan makna mendalam dari bunga Cyclamen.">
+  <link rel="stylesheet" href="style.css">
+  
+  <!-- CSS Draw-In Keyframes definition linked directly inside CSS -->
+  <style>
+    @keyframes drawPath {
+      to {
+        stroke-dashoffset: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Global Audio Element -->
+  <audio id="bg-music" preload="auto" autoplay loop>
+    <source src="Taylor Swift -  Daylight (lyrics short).mp3" type="audio/mpeg">
+  </audio>
+
+  <!-- Minimalist Audio Control Button -->
+  <button id="music-toggle" class="music-toggle-btn" aria-label="Toggle Music">
+    <!-- EQ bouncing waves -->
+    <div class="eq-waves">
+      <span class="bar"></span>
+      <span class="bar"></span>
+      <span class="bar"></span>
+    </div>
+    <!-- Sound Muted Icon -->
+    <svg class="mute-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <line x1="1" y1="1" x2="23" y2="23"></line>
+      <path d="M9 9v6a3 3 0 0 0 3 3h1.586l4.707 4.707A1 1 0 0 0 20 22V4a1 1 0 0 0-1.707-.707L13.586 8H12a3 3 0 0 0-3 3z"></path>
+    </svg>
+  </button>
+
+  <div class="app-container">
+
+    <!-- ==========================================================================
+         SEGMENT 1: CYCLAMEN DRAWING & INTRO
+         ========================================================================== -->
+    <section id="segment-1" class="segment active">
+      <div class="flower-wrapper">
+        <img src="Gemini_Generated_Image_h03efkh03efkh03e.png" alt="Cyclamen Flower" class="cyclamen-image" id="cyclamen-image-1">
+      </div>
+
+      <div id="typography-1" class="typography-block">
+        <h1>Cyclamen Flowers</h1>
+        <h2>Perpisahan dan awal yang baru.</h2>
+        <p>Bunga ini secara tradisional melambangkan perpisahan yang tulus. Mengirimkan bunga siklamen berarti kamu melepaskan seseorang dengan doa baik agar mereka sukses di tempat atau perjalanan hidup yang baru.</p>
+      </div>
+
+      <button id="cta-1" class="cta-button">
+        Lanjutkan 
+        <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </button>
+    </section>
+
+    <!-- ==========================================================================
+         SEGMENT 2: WHY WE MEET? — Paper Plane Journey
+         ========================================================================== -->
+    <section id="segment-2" class="segment">
+      <div class="segment-label">02 — why we meet?</div>
+
+      <div class="segment-2-layout">
+        <!-- Left Column: Paper Plane Animation + Milestones -->
+        <div class="journey-container" id="journey-container">
+          <svg class="journey-svg" id="journey-svg" aria-hidden="true">
+            <path id="leg-1" class="journey-path" />
+            <path id="leg-2" class="journey-path" />
+            <path id="leg-3" class="journey-path" />
+            <path id="leg-4" class="journey-path" />
+            <path id="leg-5" class="journey-path" />
+          </svg>
+          
+          <div id="paper-plane" class="paper-plane" aria-hidden="true">
+            <svg viewBox="0 0 24 24">
+              <path d="M2 21l21-9L2 3v7l15 2-15 2v7z" />
+            </svg>
+          </div>
+
+          <div class="milestones-list">
+            <div class="milestone-point" id="point-1">
+              <div class="milestone-dot"></div>
+              <div class="milestone-content">
+                Waktu itu kamu lagi jadi MC, dan entah kenapa aku langsung suka. Beneran nggak tahu kenapa. Akhirnya aku follow Instagram kamu... dan ternyata di-follow back. Wkwk.
+              </div>
+            </div>
+            <div class="milestone-point" id="point-2">
+              <div class="milestone-dot"></div>
+              <div class="milestone-content">
+                Nggak nyangka kamu ikut berpartisipasi di project lomba aku. Karena namamu kurang kedengaran aku konfirmasi dulu, dan dari situ aku memberanikan diri untuk DM. Ternyata kamu welcome banget.
+              </div>
+            </div>
+            <div class="milestone-point" id="point-3">
+              <div class="milestone-dot"></div>
+              <div class="milestone-content">
+                Kita mulai sering chat-chatan. Bahas hal random, cerita soal pendidikan, debat soal eksistensi Tuhan (aku di posisi tidak ada dan besoknya sakit, wkwk), kehidupan setelah kematian, politik, dan banyak lagi. Kita juga mulai ketemu offline walaupun tidak se-lepas waktu masih chat-chatan. Canggung. Ada beberapa kali foto bareng juga, sama-sama mati gaya tapi tetap ada.
+              </div>
+            </div>
+            <div class="milestone-point" id="point-4">
+              <div class="milestone-dot"></div>
+              <div class="milestone-content">
+                Tapi kita tidak selamanya di bangku SMK. Perpisahan pasti datang, semoga kita tidak lost contact. Semoga di luar sana kita jadi pribadi yang lebih baik dan bisa membanggakan kedua orang tua.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Staggered Background Photo Strip -->
+        <div class="photo-strip-container">
+          <div class="photo-strip">
+            <div class="photo-card" id="photo-1">
+              <img src="image 1.jpeg" alt="Foto bareng pertama">
+            </div>
+            <div class="photo-card" id="photo-2">
+              <img src="image 2.jpeg" alt="Foto bareng kedua">
+            </div>
+            <div class="photo-card" id="photo-3">
+              <img src="image 3.jpeg" alt="Foto bareng ketiga">
+            </div>
+            <div class="photo-card" id="photo-4">
+              <img src="image 4.jpeg" alt="Foto bareng keempat">
+            </div>
+            <div class="photo-card" id="photo-5">
+              <img src="image 5.jpeg" alt="Foto bareng kelima">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <button id="cta-2" class="cta-button">
+        Lanjutkan 
+        <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </button>
+    </section>
+
+    <!-- ==========================================================================
+         SEGMENT 3: THE LETTER
+         ========================================================================== -->
+    <section id="segment-3" class="segment">
+      <div class="segment-label">03 — sepucuk surat</div>
+
+      <div class="letter-wrapper">
+        <div id="letter-salutation" class="letter-salutation">untuk kamu, Lya Amalia Pertiwi</div>
+        
+        <div class="letter-body">
+          <span class="letter-line">jujur, aku nggak pernah nyangka bakal nulis surat buat kamu. tapi ya, hidup memang sering bikin kita nggak nyangka.</span>
+          <span class="letter-line">kamu salah satu orang yang masuk ke hidup aku dengan cara yang cukup... random. dimulai dari kamu di atas panggung, sampai akhirnya kita bisa debat soal Tuhan jam-jam nggak wajar. dan entah kenapa itu justru jadi bagian yang paling aku inget.</span>
+          <span class="letter-line">kita nggak selalu ketemu langsung. tapi chat-chatan sama kamu tuh punya bobotnya sendiri. nggak semua orang bisa diajak bahas hal-hal yang agak terlalu serius untuk anak SMK, dan kamu salah satunya.</span>
+          <span class="letter-line">sekarang kita mau jalan ke tempat yang beda. dan aku nggak mau lebay, tapi aku juga nggak mau pura-pura ini biasa aja.</span>
+          <span class="letter-line">semoga di tempat barumu nanti, kamu baik-baik. semoga yang kamu kejar tercapai. dan kalau suatu hari kita ketemu lagi, semoga kita punya cerita baru yang lebih bagus untuk diceritain.</span>
+          <span class="letter-line">sampai ketemu lagi, entah kapan.</span>
+        </div>
+
+        <div id="letter-signature" class="letter-signature">
+          written with love, Ahmad Dharmawan
+        </div>
+      </div>
+
+      <button id="cta-3" class="cta-button">
+        Lanjutkan 
+        <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </button>
+    </section>
+
+    <!-- ==========================================================================
+         SEGMENT 4: OUTRO
+         ========================================================================== -->
+    <section id="segment-4" class="segment">
+      <div class="segment-label">04 — sampai kita bertemu lagi</div>
+
+      <div class="outro-layout">
+        <!-- Left: Lia -->
+        <div class="outro-person outro-left" id="outro-lia">
+          <div class="person-frame"><img src="lia.jpeg" alt="Lia"></div>
+          <div class="person-text">semangat kuliah di politeknik hasnur🤟</div>
+        </div>
+
+        <!-- Center: Original Outro -->
+        <div class="outro-center">
+          <!-- Static copy of the Cyclamen image (opacity-faded only) -->
+          <div id="outro-image-wrapper" class="outro-image-wrapper">
+            <img src="Gemini_Generated_Image_h03efkh03efkh03e.png" alt="Cyclamen Flower" class="cyclamen-image cyclamen-outro">
+          </div>
+
+          <div class="outro-content">
+            <div id="outro-date" class="outro-date">MEI 2026</div>
+            <div id="outro-title" class="outro-title">Sampai Kita Bertemu Lagi.</div>
+            <div id="outro-subtext" class="outro-subtext">
+              Perjalanan ini mungkin telah usai, namun ikatan hangat yang terjalin akan tetap abadi. Terima kasih atas segala tawa dan kenangan berharga.
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Mawan -->
+        <div class="outro-person outro-right" id="outro-mawan">
+          <div class="person-frame"><img src="mawan.jpeg" alt="Mawan"></div>
+          <div class="person-text">semangat untuk diriku my gweh</div>
+        </div>
+      </div>
+
+      <a id="reset-link" class="reset-link" href="#">↩ kembali ke awal</a>
+    </section>
+
+  </div>
+
+  <!-- Dynamic JS Engine Links -->
+  <script src="app.js"></script>
+</body>
+</html>

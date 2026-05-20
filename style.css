@@ -1,0 +1,779 @@
+/* ==========================================================================
+   Elegant Cyclamen Flower Micro-Interaction
+   Style System - Premium Minimalism
+   ========================================================================== */
+
+/* Imports */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Lora:ital,wght@1,400;1,500&display=swap');
+
+/* Design Tokens & Variables */
+:root {
+  /* Color Palette */
+  --bg-color: #ffffff;
+  --text-heading: #1a1a1a;
+  --text-subheading: #555555;
+  --text-body: #666666;
+  --text-muted: #aaaaaa;
+  --text-muted-light: #cccccc;
+  --text-serif: #333333;
+  
+  /* Flower Stroke Colors */
+  --flower-stem: #f472b6;
+  --flower-calyx: #db2777;
+  --flower-petal-primary: #db2777;
+  --flower-petal-secondary: #ec4899;
+  --flower-petal-tertiary: #f472b6;
+  --flower-leaf-outline: #fbcfe8;
+  --flower-leaf-vein: #fdf2f8;
+
+  /* Typography */
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-serif: 'Lora', Georgia, Cambria, "Times New Roman", Times, serif;
+
+  /* Transitions & Curves */
+  --ease-premium: cubic-bezier(0.16, 1, 0.3, 1); /* Custom iOS-like ease-out */
+  --ease-smooth: cubic-bezier(0.25, 0.8, 0.25, 1);
+  --duration-transition: 600ms;
+}
+
+/* Global Reset */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--bg-color);
+  color: var(--text-body);
+  font-family: var(--font-sans);
+  min-height: 100vh;
+  overflow-x: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Core Container Layout */
+.app-container {
+  width: 100%;
+  min-height: 100vh;
+  padding: 40px 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+}
+
+/* Segment State Management */
+.segment {
+  opacity: 0;
+  transform: translateY(30px);
+  pointer-events: none;
+  visibility: hidden;
+  position: absolute;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transition: opacity var(--duration-transition) var(--ease-premium),
+              transform var(--duration-transition) var(--ease-premium),
+              visibility var(--duration-transition) var(--ease-premium);
+}
+
+#segment-1, #segment-3, #segment-4 {
+  max-width: 480px;
+  margin: 0 auto;
+}
+
+#segment-2 {
+  max-width: 860px;
+  margin: 0 auto;
+}
+
+.segment.active {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+  visibility: visible;
+  position: relative;
+}
+
+.segment.fade-out {
+  opacity: 0;
+  transform: translateY(-20px);
+  pointer-events: none;
+  visibility: hidden;
+  position: absolute;
+  transition: opacity 400ms ease-out, transform 400ms ease-out, visibility 400ms ease-out;
+}
+
+/* All-Caps Segment Labels */
+.segment-label {
+  font-size: 11px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--text-muted);
+  margin-bottom: 24px;
+  text-align: center;
+}
+
+/* Standard Premium CTA Button */
+.cta-button {
+  background: none;
+  border: none;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-heading);
+  cursor: pointer;
+  padding: 12px 28px;
+  margin-top: 32px;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  letter-spacing: 0.05em;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 600ms var(--ease-premium),
+              transform 600ms var(--ease-premium),
+              color 300ms ease,
+              letter-spacing 300ms ease;
+}
+
+.cta-button.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.cta-button::after {
+  content: '';
+  position: absolute;
+  bottom: 6px;
+  left: 28px;
+  right: 28px;
+  height: 1px;
+  background-color: var(--text-heading);
+  transform: scaleX(1);
+  transform-origin: bottom left;
+  transition: transform 300ms var(--ease-premium);
+}
+
+.cta-button:hover {
+  color: var(--flower-petal-primary);
+  letter-spacing: 0.08em;
+}
+
+.cta-button:hover::after {
+  background-color: var(--flower-petal-primary);
+  transform: scaleX(1.1);
+  transform-origin: bottom left;
+}
+
+.cta-button svg {
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  transition: transform 300ms var(--ease-premium);
+}
+
+.cta-button:hover svg {
+  transform: translateX(4px);
+}
+
+/* ==========================================================================
+   SEGMENT 1 SPECIFIC STYLES
+   ========================================================================== */
+
+/* Flower Image Container & Styling */
+.flower-wrapper {
+  width: 100%;
+  max-width: 280px;
+  margin-bottom: 24px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+.cyclamen-image {
+  width: 100%;
+  height: auto;
+  display: block;
+  opacity: 0;
+}
+
+.cyclamen-image.animating {
+  animation: revealFlowerImage 4000ms cubic-bezier(0.16, 1, 0.3, 1) 200ms forwards;
+}
+
+@keyframes revealFlowerImage {
+  0% {
+    opacity: 0;
+    transform: translateY(20px) scale(0.96);
+    clip-path: inset(100% 0 0 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    clip-path: inset(0% 0 0 0);
+  }
+}
+
+/* Typography intro block */
+.typography-block {
+  text-align: center;
+  max-width: 360px;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 800ms var(--ease-premium),
+              transform 800ms var(--ease-premium);
+}
+
+.typography-block.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.typography-block h1 {
+  font-size: 26px;
+  font-weight: 500;
+  color: var(--text-heading);
+  letter-spacing: 0.04em;
+  margin-bottom: 12px;
+}
+
+.typography-block h2 {
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--text-subheading);
+  letter-spacing: 0.06em;
+  margin-bottom: 24px;
+}
+
+.typography-block p {
+  font-size: 13.5px;
+  font-weight: 400;
+  line-height: 1.8;
+  color: var(--text-body);
+  letter-spacing: 0.01em;
+}
+
+/* ==========================================================================
+   SEGMENT 2 SPECIFIC STYLES (Paper Plane Journey & Photo Strip)
+   ========================================================================== */
+
+.segment-2-layout {
+  display: grid;
+  grid-template-columns: 1fr 200px;
+  gap: 48px;
+  width: 100%;
+  max-width: 860px;
+  margin: 0 auto;
+  align-items: start;
+  position: relative;
+}
+
+/* Left Column: Journey Container */
+.journey-container {
+  position: relative;
+  width: 100%;
+  max-width: 480px;
+  padding-left: 20px;
+}
+
+.journey-svg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.journey-path {
+  fill: none;
+  stroke: #e0e0e0;
+  stroke-width: 1.5;
+  stroke-dasharray: 4 4;
+  opacity: 0.6;
+}
+
+#leg-5 {
+  stroke: none;
+  fill: none;
+}
+
+.paper-plane {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 24px;
+  height: 24px;
+  color: var(--flower-petal-primary);
+  fill: currentColor;
+  pointer-events: none;
+  z-index: 3;
+  opacity: 0;
+  transform-origin: center center;
+  /* GPU acceleration for butter-smooth flying */
+  will-change: transform, opacity;
+}
+
+.paper-plane svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.milestones-list {
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  z-index: 2;
+  gap: 200px; /* Pushed further down vertically to accommodate extra wide horizontal swoops! */
+  margin-top: 20px;
+  margin-bottom: 20px;
+}
+
+.milestone-point {
+  position: relative;
+  padding-left: 28px;
+  text-align: left;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 1200ms var(--ease-premium), transform 1200ms var(--ease-premium);
+}
+
+.milestone-point.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.milestone-dot {
+  position: absolute;
+  left: 0;
+  top: 8px; /* Aligns with the first line of Inter 14px text */
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: var(--flower-petal-primary);
+  box-shadow: 0 0 8px var(--flower-petal-secondary);
+}
+
+.milestone-content {
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.8;
+  color: #555555;
+  max-width: 320px;
+}
+
+/* Right Column: Photo Strip */
+.photo-strip-container {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+}
+
+.photo-strip {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  align-items: center;
+}
+
+.photo-card {
+  background: white;
+  border: 1px solid #e0e0e0;
+  padding: 6px;
+  box-shadow: 0 2px 16px rgba(0, 0, 0, 0.07);
+  border-radius: 2px;
+  width: 160px;
+  height: auto;
+  opacity: 0;
+  transform: translateY(12px) rotate(0deg);
+  transition: opacity 1500ms ease-out, transform 1500ms ease-out;
+  will-change: transform, opacity;
+}
+
+.photo-card:nth-child(even) { transform: translateY(12px) rotate(3deg); }
+.photo-card:nth-child(odd) { transform: translateY(12px) rotate(-2deg); }
+.photo-card:nth-child(3n) { transform: translateY(12px) rotate(4deg); }
+
+.photo-card.visible { opacity: 1; transform: translateY(0) rotate(0deg); }
+.photo-card.visible:nth-child(even) { transform: translateY(0) rotate(3deg); }
+.photo-card.visible:nth-child(odd) { transform: translateY(0) rotate(-2deg); }
+.photo-card.visible:nth-child(3n) { transform: translateY(0) rotate(4deg); }
+
+.photo-card img {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: cover;
+}
+
+/* Responsive Rules for Mobile (< 640px) */
+@media (max-width: 639px) {
+  .segment-2-layout {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+  
+  .photo-strip-container {
+    grid-row: 1; /* Move photos above the plane section */
+    margin-bottom: 12px;
+  }
+  
+  .journey-container {
+    grid-row: 2;
+    padding-left: 10px;
+    margin: 0 auto;
+    width: 100%;
+    max-width: 440px; /* Ensure wide swoops fit nicely within mobile viewport bounds */
+  }
+  
+  .milestones-list {
+    gap: 160px; /* Spaced further down on mobile for flat horizontal glide paths! */
+  }
+  
+  .photo-strip {
+    flex-direction: row;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    width: 100%;
+  }
+  
+  .photo-card {
+    width: calc(50% - 6px);
+    max-width: 130px;
+    padding: 4px;
+  }
+}
+
+/* ==========================================================================
+   SEGMENT 3 SPECIFIC STYLES (The Letter)
+   ========================================================================== */
+
+.letter-wrapper {
+  width: 100%;
+  max-width: 420px; /* Widened for elegant paragraph flows! */
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.letter-salutation {
+  font-family: var(--font-sans);
+  font-size: 12px;
+  color: var(--text-muted-light);
+  letter-spacing: 0.08em;
+  margin-bottom: 24px;
+  opacity: 0;
+  transform: translateY(5px);
+  transition: opacity 600ms var(--ease-premium),
+              transform 600ms var(--ease-premium);
+}
+
+.letter-salutation.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.letter-body {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 15px;
+  line-height: 1.9;
+  color: var(--text-serif);
+  width: 100%;
+}
+
+/* Staggered Line Animation */
+.letter-line {
+  display: block;
+  margin-bottom: 20px; /* Beautifully spaced paragraphs for modern readability */
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 1400ms var(--ease-premium),
+              transform 1400ms var(--ease-premium);
+}
+
+.letter-line:last-child {
+  margin-bottom: 0;
+}
+
+.letter-line.animate-in {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.letter-signature {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 13px;
+  color: var(--text-muted);
+  align-self: flex-end;
+  margin-top: 24px;
+  opacity: 0;
+  transform: translateY(5px);
+  transition: opacity 600ms var(--ease-premium),
+              transform 600ms var(--ease-premium);
+}
+
+.letter-signature.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ==========================================================================
+   SEGMENT 4 SPECIFIC STYLES (Outro)
+   ========================================================================== */
+
+.outro-layout {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  gap: 40px;
+  width: 100%;
+}
+
+.outro-person {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  opacity: 0;
+  transform: translateY(15px);
+  transition: opacity 1200ms ease, transform 1200ms ease;
+}
+
+.outro-person.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.person-frame {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 4px solid #fff;
+  margin-bottom: 12px;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+}
+
+.person-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.person-text {
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-muted);
+  max-width: 160px;
+  line-height: 1.6;
+}
+
+@media (max-width: 768px) {
+  .outro-layout {
+    flex-direction: column;
+    gap: 32px;
+  }
+}
+
+.outro-image-wrapper {
+  height: 80px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 24px;
+  opacity: 0;
+  transition: opacity 1000ms var(--ease-smooth);
+}
+
+.outro-image-wrapper.visible {
+  opacity: 0.45; /* Soft and ghosted */
+}
+
+.cyclamen-outro {
+  height: 80px;
+  width: auto;
+}
+
+.outro-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.outro-date {
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  color: var(--text-muted-light);
+  margin-bottom: 12px;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 600ms var(--ease-premium),
+              transform 600ms var(--ease-premium);
+}
+
+.outro-date.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.outro-title {
+  font-size: 20px;
+  font-weight: 500;
+  color: var(--text-heading);
+  letter-spacing: 0.02em;
+  margin-bottom: 16px;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 600ms var(--ease-premium),
+              transform 600ms var(--ease-premium);
+}
+
+.outro-title.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.outro-subtext {
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--text-muted);
+  line-height: 1.8;
+  max-width: 280px;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 600ms var(--ease-premium),
+              transform 600ms var(--ease-premium);
+}
+
+.outro-subtext.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Subtle Reset Link */
+.reset-link {
+  font-family: var(--font-sans);
+  font-size: 11px;
+  color: var(--text-muted-light);
+  text-decoration: none;
+  margin-top: 56px;
+  letter-spacing: 0.04em;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 600ms var(--ease-premium),
+              transform 600ms var(--ease-premium),
+              color 300ms ease;
+  cursor: pointer;
+}
+
+.reset-link.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.reset-link:hover {
+  color: var(--text-muted);
+}
+
+/* ==========================================================================
+   FLOATING AUDIO CONTROLLER SPEC
+   ========================================================================== */
+
+.music-toggle-btn {
+  position: fixed;
+  top: 24px;
+  right: 24px;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background-color: var(--bg-color);
+  border: 1px solid #ebebeb;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  z-index: 100;
+  transition: transform 300ms var(--ease-premium), 
+              background-color 300ms ease,
+              border-color 300ms ease;
+}
+
+.music-toggle-btn:hover {
+  transform: scale(1.05);
+  border-color: var(--flower-petal-primary);
+}
+
+/* EQ Bouncing Waves */
+.eq-waves {
+  display: flex;
+  align-items: flex-end;
+  gap: 3px;
+  height: 14px;
+}
+
+.eq-waves .bar {
+  width: 2.5px;
+  height: 100%;
+  background-color: var(--flower-petal-primary);
+  border-radius: 1px;
+  transform-origin: bottom;
+  animation: bounceBar 1.2s ease-in-out infinite alternate;
+  animation-play-state: paused;
+}
+
+/* Delay for organic waving effect */
+.eq-waves .bar:nth-child(1) { animation-delay: 0.1s; }
+.eq-waves .bar:nth-child(2) { animation-delay: 0.4s; }
+.eq-waves .bar:nth-child(3) { animation-delay: 0.2s; }
+
+.music-toggle-btn.playing .eq-waves .bar {
+  animation-play-state: running;
+}
+
+@keyframes bounceBar {
+  0% {
+    transform: scaleY(0.2);
+  }
+  100% {
+    transform: scaleY(1);
+  }
+}
+
+/* Mute Icon details */
+.mute-icon {
+  display: none;
+  width: 16px;
+  height: 16px;
+  color: var(--text-muted);
+}
+
+.music-toggle-btn.muted .eq-waves {
+  display: none;
+}
+
+.music-toggle-btn.muted .mute-icon {
+  display: block;
+}
